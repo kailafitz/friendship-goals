@@ -151,3 +151,9 @@ vite.config.ts.timestamp-*
 # Supabase CLI
 supabase/.temp
 supabase/.branches
+
+# Cursor
+.cursor
+
+# Misc
+.DS_Store

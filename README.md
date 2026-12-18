@@ -1,7 +1,7 @@
 # community-lifestyle-tracker
 Testing out a lifestyle habit builder and tracker
 
-Circles is a shared, Toggl-style week calendar. You sign up, set up a profile, create a circle (or join one you were invited to), and log activities on a calendar that everyone in the circle can see. Members can "join" each other's activities to copy them onto their own calendar.
+Friendship Goals is a shared, Toggl-style week calendar. You sign up, set up a profile, create a circle (or join one you were invited to), and log activities on a calendar that everyone in the circle can see. Members can "join" each other's activities to copy them onto their own calendar.
 
 Stack: Next.js 15 (App Router), Tailwind CSS v4, shadcn/ui, FullCalendar, Supabase (Postgres, Auth, Storage, Realtime).
 

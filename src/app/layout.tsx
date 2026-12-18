@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Circles",
-  description: "A shared activity calendar for your circles",
+  title: "Friendship Goals",
+  description: "A shared activity calendar for your friendship goals",
 }
 
 export default function RootLayout({
