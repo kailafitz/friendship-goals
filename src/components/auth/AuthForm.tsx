@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
-type Mode = "login" | "signup"
+export type AuthFormMode = "login" | "signup"
 
 const copy = {
   login: {
@@ -30,7 +30,15 @@ const copy = {
   },
 } as const
 
-export function AuthForm({ mode, initialError }: { mode: Mode; initialError?: string }) {
+export function AuthForm({
+  mode,
+  initialError,
+  onSwitchMode,
+}: {
+  mode: AuthFormMode
+  initialError?: string
+  onSwitchMode?: (mode: AuthFormMode) => void
+}) {
   const action = mode === "login" ? logIn : signUp
   const [state, formAction, pending] = useActionState<AuthFormState, FormData>(
     action,
@@ -39,9 +47,9 @@ export function AuthForm({ mode, initialError }: { mode: Mode; initialError?: st
   const text = copy[mode]
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">{text.title}</CardTitle>
+    <Card className="rounded-xl border-0 shadow-none ring-0">
+      <CardHeader className="space-y-1 pb-2">
+        <CardTitle className="text-2xl tracking-tight">{text.title}</CardTitle>
         <CardDescription>{text.description}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -78,16 +86,26 @@ export function AuthForm({ mode, initialError }: { mode: Mode; initialError?: st
           {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
           {state?.message && <p className="text-sm text-muted-foreground">{state.message}</p>}
 
-          <Button type="submit" className="h-10" disabled={pending}>
+          <Button type="submit" className="h-10 bg-indigo-600 hover:bg-indigo-600/90" disabled={pending}>
             {pending ? "Please wait..." : text.submit}
           </Button>
         </form>
 
         <p className="text-center text-sm text-muted-foreground">
           {text.switchText}{" "}
-          <Link href={text.switchHref} className="font-medium text-foreground underline-offset-4 hover:underline">
-            {text.switchLabel}
-          </Link>
+          {onSwitchMode ? (
+            <button
+              type="button"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+              onClick={() => onSwitchMode(mode === "login" ? "signup" : "login")}
+            >
+              {text.switchLabel}
+            </button>
+          ) : (
+            <Link href={text.switchHref} className="font-medium text-foreground underline-offset-4 hover:underline">
+              {text.switchLabel}
+            </Link>
+          )}
         </p>
       </CardContent>
     </Card>

@@ -2,7 +2,8 @@ import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 import type { Database } from "@/lib/types/database"
 
-const AUTH_PAGES = ["/login", "/signup"]
+const PUBLIC_PATHS = ["/"]
+const LEGACY_AUTH_PATHS = ["/login", "/signup"]
 const PUBLIC_PREFIXES = ["/auth/"]
 
 export async function updateSession(request: NextRequest) {
@@ -40,6 +41,18 @@ export async function updateSession(request: NextRequest) {
     return response
   }
 
+  if (LEGACY_AUTH_PATHS.includes(pathname)) {
+    const url = request.nextUrl.clone()
+    url.pathname = "/"
+    const error = url.searchParams.get("error")
+    url.search = ""
+    url.searchParams.set("auth", pathname === "/signup" ? "signup" : "login")
+    if (error) url.searchParams.set("error", error)
+    const redirect = NextResponse.redirect(url)
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+    return redirect
+  }
+
   const redirectTo = (path: string) => {
     const url = request.nextUrl.clone()
     url.pathname = path
@@ -49,10 +62,10 @@ export async function updateSession(request: NextRequest) {
     return redirect
   }
 
-  const isAuthPage = AUTH_PAGES.includes(pathname)
+  const isPublicPath = PUBLIC_PATHS.includes(pathname)
 
   if (!user) {
-    return isAuthPage ? response : redirectTo("/login")
+    return isPublicPath ? response : redirectTo("/")
   }
 
   const { data: profile } = await supabase
@@ -67,7 +80,7 @@ export async function updateSession(request: NextRequest) {
     return redirectTo("/onboarding")
   }
 
-  if (onboarded && (isAuthPage || pathname === "/" || pathname === "/onboarding")) {
+  if (onboarded && (isPublicPath || pathname === "/onboarding")) {
     return redirectTo("/dashboard")
   }
 

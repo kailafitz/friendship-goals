@@ -48,7 +48,7 @@ export async function logIn(_: AuthFormState, formData: FormData): Promise<AuthF
 export async function signOut() {
   const supabase = await createClient()
   await supabase.auth.signOut()
-  redirect("/login")
+  redirect("/")
 }
 
 export async function signInWithGoogle() {
@@ -58,7 +58,7 @@ export async function signInWithGoogle() {
     options: { redirectTo: `${await getOrigin()}/auth/callback?next=/dashboard` },
   })
   if (error || !data.url) {
-    redirect(`/login?error=${encodeURIComponent(error?.message ?? "Google sign-in failed")}`)
+    redirect(`/?auth=login&error=${encodeURIComponent(error?.message ?? "Google sign-in failed")}`)
   }
   redirect(data.url)
 }

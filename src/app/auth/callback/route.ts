@@ -14,5 +14,5 @@ export async function GET(request: NextRequest) {
   }
 
   const message = searchParams.get("error_description") ?? "Could not sign you in"
-  return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(message)}`)
+  return NextResponse.redirect(`${origin}/?auth=login&error=${encodeURIComponent(message)}`)
 }

@@ -15,7 +15,7 @@ export default async function DashboardPage({
   const {
     data: { user },
   } = await supabase.auth.getUser()
-  if (!user) redirect("/login")
+  if (!user) redirect("/")
 
   const [{ data: profile }, { data: memberships }, { data: invites }, { data: activities }] =
     await Promise.all([

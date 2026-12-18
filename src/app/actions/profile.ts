@@ -44,7 +44,7 @@ export async function completeOnboarding(circleId: string) {
   const {
     data: { user },
   } = await supabase.auth.getUser()
-  if (!user) redirect("/login")
+  if (!user) redirect("/")
 
   const { error } = await supabase
     .from("profiles")

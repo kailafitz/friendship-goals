@@ -16,6 +16,6 @@ export async function GET(request: NextRequest) {
   }
 
   return NextResponse.redirect(
-    `${origin}/login?error=${encodeURIComponent("This link is invalid or has expired")}`
+    `${origin}/?auth=login&error=${encodeURIComponent("This link is invalid or has expired")}`
   )
 }
